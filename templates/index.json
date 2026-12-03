@@ -73,7 +73,7 @@
             "subheading": "Knob - Ball Catch System - HMX Switches",
             "product": "weikav-nut75",
             "image": "shopify://shop_images/KNOB-1.jpg",
-            "image_style": "breakout",
+            "image_style": "fit",
             "button_label": "Get Yours",
             "button_link": "shopify://products/weikav-nut75",
             "gradient_start": "{{ settings.color_palette.color6 }}",
