@@ -12,22 +12,6 @@
     "beaverkeys_hero": {
       "type": "beaverkeys-hero",
       "blocks": {
-        "beaverkeys_hero_slide_tgaBQ9": {
-          "type": "_beaverkeys-hero-slide",
-          "name": "t:names.beaverkeys_hero_slide",
-          "settings": {
-            "badge": "A TKL That delivers",
-            "heading_line_1": "Weikav NUT87",
-            "heading_line_2": "",
-            "subheading": "Build your own or go with the fully assembled variant.",
-            "product": "weikav-nut87",
-            "button_label": "Shop now",
-            "button_link": "shopify://products/weikav-nut87",
-            "gradient_start": "#86cbc8",
-            "gradient_end": "#1e5f5c"
-          },
-          "blocks": {}
-        },
         "beaverkeys_hero_slide_bfcm26": {
           "type": "_beaverkeys-hero-slide",
           "name": "BFCM 2026",
@@ -96,7 +80,6 @@
         }
       },
       "block_order": [
-        "beaverkeys_hero_slide_tgaBQ9",
         "beaverkeys_hero_slide_bfcm26",
         "beaverkeys_hero_slide_T9ea4K",
         "slide_1",
