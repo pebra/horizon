@@ -37,10 +37,15 @@
   if slide_image_alt == blank
     assign slide_image_alt = block.settings.heading_line_1
   endif
+
+  assign image_sizes = '(min-width: 750px) 50vw, 90vw'
+  if block.settings.image_style == 'breakout'
+    assign image_sizes = '(min-width: 750px) 75vw, 90vw'
+  endif
 -%}
 
 <div
-  class="beaverkeys-hero__slide"
+  class="beaverkeys-hero__slide{% if block.settings.image_style == 'breakout' %} beaverkeys-hero__slide--breakout{% endif %}"
   id="BeaverkeysHeroSlide-{{ block.id }}"
   role="group"
   aria-roledescription="{{ 'accessibility.slide' | t }}"
@@ -81,10 +86,10 @@
     {%- if slide_image != blank -%}
       {{
         slide_image
-        | image_url: width: 1600
+        | image_url: width: 2400
         | image_tag:
-          widths: '400, 600, 800, 1200, 1600',
-          sizes: '(min-width: 750px) 40vw, 90vw',
+          widths: '400, 600, 800, 1200, 1600, 2000, 2400',
+          sizes: image_sizes,
           loading: loading,
           fetchpriority: fetchpriority,
           alt: slide_image_alt,
@@ -137,6 +142,23 @@
       "id": "image",
       "label": "t:settings.image",
       "info": "t:info.beaverkeys_image_override"
+    },
+    {
+      "type": "select",
+      "id": "image_style",
+      "label": "t:settings.beaverkeys_image_style",
+      "info": "t:info.beaverkeys_image_style",
+      "options": [
+        {
+          "value": "fit",
+          "label": "t:options.fit"
+        },
+        {
+          "value": "breakout",
+          "label": "t:options.beaverkeys_breakout"
+        }
+      ],
+      "default": "fit"
     },
     {
       "type": "header",

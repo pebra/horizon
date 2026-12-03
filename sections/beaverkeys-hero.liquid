@@ -88,6 +88,8 @@
 
   .beaverkeys-hero {
     --beaverkeys-hero-radius: 24px;
+    --beaverkeys-hero-pad-block: 48px;
+    --beaverkeys-hero-pad-inline: 32px;
     position: relative;
     display: block;
   }
@@ -108,7 +110,7 @@
     grid-template-columns: 1.1fr 1fr;
     align-items: center;
     gap: 40px;
-    padding: 48px 32px;
+    padding: var(--beaverkeys-hero-pad-block) var(--beaverkeys-hero-pad-inline);
     overflow: hidden;
     transition: opacity 0.4s ease;
   }
@@ -121,21 +123,26 @@
   }
 
   .beaverkeys-hero__slide::before {
+    --beaverkeys-hero-circle-size: clamp(220px, 22vw, 460px);
     content: '';
     position: absolute;
-    top: -60px;
-    right: -60px;
-    width: 220px;
-    height: 220px;
+    top: calc(var(--beaverkeys-hero-circle-size) * -0.27);
+    right: calc(var(--beaverkeys-hero-circle-size) * -0.27);
+    width: var(--beaverkeys-hero-circle-size);
+    aspect-ratio: 1;
     border-radius: 50%;
     background: rgb(255 255 255 / 0.15);
     pointer-events: none;
   }
 
   @media screen and (min-width: 750px) {
+    .beaverkeys-hero {
+      --beaverkeys-hero-pad-block: clamp(80px, 6vw, 128px);
+      --beaverkeys-hero-pad-inline: clamp(60px, 5vw, 112px);
+    }
+
     .beaverkeys-hero__slide {
-      padding: 80px 60px;
-      gap: 40px;
+      gap: clamp(40px, 4vw, 96px);
     }
   }
 
@@ -160,9 +167,16 @@
     font: 700 12px/1 var(--font-heading--family);
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    padding: 6px 14px;
+    padding: 0.5em 1.15em;
     border-radius: 20px;
     margin-block-end: 22px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .beaverkeys-hero__badge {
+      font-size: clamp(12px, 0.8vw, 16px);
+      margin-block-end: clamp(22px, 1.6vw, 32px);
+    }
   }
 
   .beaverkeys-hero__heading {
@@ -174,15 +188,22 @@
 
   @media screen and (min-width: 750px) {
     .beaverkeys-hero__heading {
-      font-size: 68px;
+      font-size: clamp(56px, 5vw, 104px);
+      margin-block-end: 0.32em;
     }
   }
 
   .beaverkeys-hero__sub {
     font: 500 17px/1.5 var(--font-body--family);
     color: #3a2a12;
-    margin: 0 0 30px;
-    max-width: 400px;
+    margin: 0 0 1.75em;
+    max-width: 24em;
+  }
+
+  @media screen and (min-width: 750px) {
+    .beaverkeys-hero__sub {
+      font-size: clamp(17px, 1.2vw, 23px);
+    }
   }
 
   .beaverkeys-hero__cta {
@@ -193,9 +214,15 @@
     color: #86cbc8;
     font: 700 15px var(--font-body--family);
     text-decoration: none;
-    padding: 17px 36px;
+    padding: 1.13em 2.4em;
     border-radius: 10px;
     transition: opacity var(--animation-speed) var(--animation-easing);
+  }
+
+  @media screen and (min-width: 750px) {
+    .beaverkeys-hero__cta {
+      font-size: clamp(15px, 1vw, 19px);
+    }
   }
 
   .beaverkeys-hero__cta:hover {
@@ -211,17 +238,37 @@
     height: 260px;
   }
 
+  .beaverkeys-hero__media::before {
+    content: '';
+    position: absolute;
+    inset: -15%;
+    background: radial-gradient(closest-side, rgb(255 255 255 / 0.28), transparent);
+    pointer-events: none;
+  }
+
   @media screen and (min-width: 750px) {
     .beaverkeys-hero__media {
-      height: 380px;
+      height: clamp(380px, 30vw, 620px);
     }
   }
 
   .beaverkeys-hero__image {
+    position: relative;
     width: 100%;
     height: 100%;
     object-fit: contain;
     object-position: center;
+  }
+
+  @media screen and (min-width: 750px) {
+    .beaverkeys-hero__slide--breakout .beaverkeys-hero__media::before {
+      translate: 15% 10%;
+    }
+
+    .beaverkeys-hero__slide--breakout .beaverkeys-hero__image {
+      scale: 1.8;
+      translate: 16% 10%;
+    }
   }
 
   .beaverkeys-hero__image--placeholder {
@@ -265,7 +312,7 @@
 
   .beaverkeys-hero__controls {
     position: absolute;
-    left: 32px;
+    left: var(--beaverkeys-hero-pad-inline);
     bottom: 28px;
     z-index: var(--layer-raised);
     display: flex;
@@ -275,8 +322,7 @@
 
   @media screen and (min-width: 750px) {
     .beaverkeys-hero__controls {
-      left: 60px;
-      bottom: 40px;
+      bottom: calc(var(--beaverkeys-hero-pad-block) / 2);
     }
   }
 
